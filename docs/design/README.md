@@ -16,7 +16,7 @@ changes.
 | Foundations | style-sheet | [style-sheet.svg](../diagrams/style-sheet.svg) | [Design](README.md) | 2026-10-14 |
 | 01 SPDD process | spdd-process | [spdd-process.svg](../diagrams/spdd-process.svg) | [Process](../process.md) | 2026-10-14 |
 | 02 Architecture | architecture | [architecture.svg](../diagrams/architecture.svg) | [Architecture](../architecture.md) | 2026-10-14 |
-| 03 Privacy boundary | privacy-boundary | [privacy-boundary.svg](../diagrams/privacy-boundary.svg) | [Privacy](../privacy.md) | 2026-10-14 |
+| 03 Privacy boundary | privacy-boundary | [privacy-boundary.svg](../diagrams/privacy-boundary.svg) | [Privacy](../privacy.md) | 2026-12-11 |
 | 04 CI pipeline | ci-pipeline | [ci-pipeline.svg](../diagrams/ci-pipeline.svg) | [CI](../ci.md) | 2026-10-15 |
 | 05 Theme | theme | [theme.svg](../diagrams/theme.svg) | [Theme](../theme.md) | 2026-10-15 |
 | 06 Languages | languages | [languages.svg](../diagrams/languages.svg) | [Languages](../languages.md) | 2026-10-15 |

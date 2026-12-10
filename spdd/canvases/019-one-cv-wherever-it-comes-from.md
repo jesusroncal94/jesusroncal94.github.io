@@ -305,10 +305,9 @@ reach the site's CV through the export, and the Spanish CV no longer shows gener
 - the eight new Spanish texts in [the review](../reviews/004a-es.md);
 - the skill badges as a third kind of content that the export reads from `cv-base.md`, which
   decision 1 of the analysis limited to the summary and the role bullets;
-- the badges' place on the page.
-
-**⚠️ Pending:** the `privacy-boundary` diagram does not name the skill badges yet.
-[docs/privacy.md](../../docs/privacy.md) already does.
+- the badges' place on the page;
+- the `privacy-boundary` diagram, which now names the skill badges in what `cv-base.md` holds and
+  what the export lets through, as [docs/privacy.md](../../docs/privacy.md) does.
 
 - **Export.** `parseCv` also reads the bullets of `cv-base.md`'s "Education & Certifications":
   name, Credly link, issuer and month of each skill badge, as `skillBadges`. A `- ` bullet

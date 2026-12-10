@@ -10,10 +10,10 @@ Newest entry first. At most five lines per session (ten for a handoff). Move old
 
 ## 2026-12-11 skill badges and Spanish skills on the CV
 
-- Done: the export brings two Google Cloud skill badges and Google ADK; the CV shows them in both languages, and the Spanish CV translates its general skills (canvas 019).
+- Done: the export brings two Google Cloud skill badges and Google ADK; the CV shows them in both languages, and the Spanish CV translates its general skills; the `privacy-boundary` diagram names the badges (canvas 019).
 - Verified with: 445 tests, the build checks, both PDFs read at 2 pages. Lighthouse not run locally; it runs in CI.
-- Open issues: the `privacy-boundary` diagram must name the skill badges.
-- Next step: update the diagram in Penpot, then Jesus pushes.
+- Open issues: page 2 of the Spanish PDF has room for one more line only.
+- Next step: Jesus pushes and merges PR 61 when CI is green.
 
 ## 2026-12-11 resident of Lima, open to remote roles
 
