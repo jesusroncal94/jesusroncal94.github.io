@@ -8,6 +8,13 @@ Newest entry first. At most five lines per session (ten for a handoff). Move old
 - Story 005 (Ask the portfolio) is on hold since 2026-10-01; retrieval work continues in `rag-bm25-search`, and a fifth case study waits for a larger eval measured over several runs.
 - Custom domain `jesusroncal.dev` dropped on 2026-09-30; the site stays on `jesusroncal94.github.io`.
 
+## 2026-12-11 resident of Lima, open to remote roles
+
+- Done: the hero, CV, preview image and structured data say Lima; the hero and contact offer remote roles; both languages (canvases 001, 003, 013). Story 001's fourth criterion reworded with Jesus's approval.
+- Verified with: 430 tests, the build checks, zero overflow at 12 widths, both CV PDFs at 2 pages. Lighthouse not run locally; it runs in CI.
+- Open issues: the Penpot frames still say Milan.
+- Next step: Jesus pushes, adds the `human-approved` label (an existing test changed) and merges.
+
 ## 2026-11-05 update to standard 1.1.6
 
 - Done: `ads update` from v1.1.0 to v1.1.6; only `.copier-answers.yml` and the checker pin in `.github/workflows/standard.yml` change, with no conflicts. The 1.1.5 template fix to `scripts/check.sh` does not apply to this `check_command`.

@@ -15,7 +15,7 @@
   THEN it states a measured outcome with its context (e.g. "45.6% → 100% structural
   conformance") and never a skill label
 - WHEN the recruiter looks for location and availability
-  THEN "Based in Milan · open to roles across the EU" is visible in the hero
+  THEN "Lima" and "Open to AI Engineer roles · Remote" are visible in the hero
 
 ## Definition of done
 

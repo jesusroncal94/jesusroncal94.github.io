@@ -5,6 +5,7 @@ Proof `3:78`; Mobile Nav `8:6`, Hero `8:14`, Proof `9:197`, fold marker `9:194`.
 Components: `StatusChip 2:93`, `Button 2:92`, `MetricTile 2:98`.
 
 **Status:** implemented and synced. Story 001 closed on 2026-09-24, when canvas 003 added the mobile contact bar.
+Location and availability copy changed to Lima and remote roles; wording approved by Jesus on 2026-12-11.
 
 ## R — Requirements
 
@@ -226,3 +227,42 @@ The incident above is fixed. This section is authoritative over operation 6.
 - **Tests:** 8 unit tests pass.
 - **Overflow audit:** zero overflow at all 12 widths on `/` and a case page.
 - **Lighthouse:** all assertions pass on six URLs × 3 runs.
+
+## Sync — 2026-12-11 (resident of Lima, open to remote roles)
+
+The site now presents Jesus as a resident of Lima, Peru, open to remote roles in Latin America and
+worldwide. This section is authoritative over every earlier mention of Milan or the EU in this
+canvas.
+
+**✅ Approved on 2026-12-11:** Jesus approved the five texts below, the new wording of story 001's
+fourth criterion and the change to the existing test.
+
+| Key | English | Spanish |
+| --- | ------- | ------- |
+| `hero.status` | Open to AI Engineer roles · Remote | Abierto a AI Engineer · Remoto |
+| `hero.lede`, last sentence | Resident of Lima, Peru. | Residente en Lima, Perú. |
+| `hero.portraitCaption` | Lima, Peru · ES / EN / IT | Lima, Perú · ES / EN / IT |
+| `contact.lede` | Open to remote AI Engineer, Senior Backend and Tech Lead roles in Latin America and worldwide. | Abierto a roles remotos de AI Engineer, Senior Backend y Tech Lead en Latinoamérica y el resto del mundo. |
+| `contact.ledeShort` | Open to remote AI Engineer, Senior Backend and Tech Lead roles worldwide. | Abierto a roles remotos de AI Engineer, Senior Backend y Tech Lead en todo el mundo. |
+
+- **The Spanish chip drops "roles de".** "Abierto a roles de AI Engineer · Remoto" took two lines at
+  390 px and pushed the third proof row from y = 754 to 770, under the contact bar, which starts
+  at 764.
+- **From the export.** `city` is now "Lima, Peru", the only line of `data/public-profile.json`
+  that changed. The phone and tablet role line, the home preview image, the CV and the structured
+  data (canvas 013) follow it.
+- **Penpot.** The frames still say Milan. The layout does not change, so they were not redrawn.
+- **One commit** for texts, export, country code and tests: the tests fail with only some of them.
+
+**Verified on 2026-12-11, on the production build:**
+- Tests: 430 of 430, the export freshness check included. Build checks: 15 pages, links "none
+  broken", previews "all complete", structured data "all valid"; both CV PDFs have 2 pages.
+- The HTML of the 14 home, CV, privacy and case pages, in both languages, keeps none of
+  the previous location or availability texts.
+- "Lima" and the chip are in the hero at the 12 widths of the definition of done, on `/` and
+  `/es/`. At 390 px the third proof row ends at y = 754 in both languages.
+- Overflow: zero at the 12 widths on `/`, `/es/` and `/work/02-cost-leak/` in both languages.
+- Read by eye: the home at 390 and 1440 px in Spanish and at 390 px in English, and both home
+  preview images ("AI & Backend Engineer · Lima").
+- **Not run locally:** Lighthouse; it runs in the pull request's CI. The screenshots were not
+  compared with the Penpot frames.

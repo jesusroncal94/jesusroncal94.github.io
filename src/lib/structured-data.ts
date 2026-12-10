@@ -1,6 +1,6 @@
 const CONTEXT = 'https://schema.org';
 
-const COUNTRIES: Record<string, string> = { Italy: 'IT' };
+const COUNTRIES: Record<string, string> = { Italy: 'IT', Peru: 'PE' };
 
 export function placeOf(city: string) {
   const [locality, country] = city.split(',').map((part) => part.trim());
