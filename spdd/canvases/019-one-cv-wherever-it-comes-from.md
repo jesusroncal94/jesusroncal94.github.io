@@ -9,7 +9,8 @@ day), decisions 1–6, the publication of every `cv-base.md` bullet as it is, th
 the Spanish translation of the summary and 24 bullets were approved. Published with #35. Done on
 2026-10-14, story 019 closed after the check on the published site. On 2026-10-23 the Spanish of
 the re-verified Intercorp role was approved. On 2026-10-26 the Spanish of the re-verified
-MindFortress role and the new summary sentence was approved.
+MindFortress role and the new summary sentence was approved. On 2026-12-11 the skill badges and
+the Spanish of the skills were approved.
 
 ## R — Requirements
 
@@ -294,3 +295,39 @@ system over 8 messaging channels, Stripe billing with A/B testing, the mindfortr
 - None of the removed claims appears on `/`, `/es/`, `/cv/`, `/es/cv/` or cases 02 and 03 in either
   language; those pages show "110+" and "~$16/day" instead.
 - No phone pattern on the eight pages checked; the only email is the public contact address.
+
+## Sync — 2026-12-11 (skill badges and Spanish skills)
+
+`cv-base.md` gained two Google Cloud skill badges and `profile.md` the skill "Google ADK". Both
+reach the site's CV through the export, and the Spanish CV no longer shows general skills in English.
+
+**✅ Approved on 2026-12-11:** Jesus approved:
+- the eight new Spanish texts in [the review](../reviews/004a-es.md);
+- the skill badges as a third kind of content that the export reads from `cv-base.md`, which
+  decision 1 of the analysis limited to the summary and the role bullets;
+- the badges' place on the page.
+
+**⚠️ Pending:** the `privacy-boundary` diagram does not name the skill badges yet.
+[docs/privacy.md](../../docs/privacy.md) already does.
+
+- **Export.** `parseCv` also reads the bullets of `cv-base.md`'s "Education & Certifications":
+  name, Credly link, issuer and month of each skill badge, as `skillBadges`. A `- ` bullet
+  of any other shape, a remark after the issuer, the word "certified", a phone number, an email or a
+  link outside Credly stops the export. A test counts the
+  exported badges, so renaming the section cannot drop them unnoticed. The re-export changed only
+  `skillBadges` and "Google ADK".
+- **Page.** One line per badge under the degree, in the body size: linked name, issuer, "skill
+  badge" and month. The section keeps the title "Education", and nothing calls a badge a
+  certification. Badge names stay in English in both languages.
+- **Spanish skills.** Each skill is either translated in `src/i18n/profile/es.ts` or listed there as
+  kept in English; a skill in neither list stops the build.
+
+**Verified on 2026-12-11, on the production build:**
+- Tests: 445 of 445.
+- Build checks: links "none broken", previews "all complete", structured data "all valid" on 15
+  pages.
+- Both PDFs are two pages, read by eye page by page. Page 2 of the Spanish one has room for one
+  more line; the English one leaves about a quarter free. Both carry the two Credly links.
+- `/cv/` and `/es/cv/` have no overflow at the 12 widths; the badge links are 27 px tall on screen.
+- Both Credly links open a public page with the badge's name, issued by Google Cloud to Jesús Roncal.
+- **Not run locally:** Lighthouse; it runs in the pull request's CI.

@@ -8,6 +8,13 @@ Newest entry first. At most five lines per session (ten for a handoff). Move old
 - Story 005 (Ask the portfolio) is on hold since 2026-10-01; retrieval work continues in `rag-bm25-search`, and a fifth case study waits for a larger eval measured over several runs.
 - Custom domain `jesusroncal.dev` dropped on 2026-09-30; the site stays on `jesusroncal94.github.io`.
 
+## 2026-12-11 skill badges and Spanish skills on the CV
+
+- Done: the export brings two Google Cloud skill badges and Google ADK; the CV shows them in both languages, and the Spanish CV translates its general skills (canvas 019).
+- Verified with: 445 tests, the build checks, both PDFs read at 2 pages. Lighthouse not run locally; it runs in CI.
+- Open issues: the `privacy-boundary` diagram must name the skill badges.
+- Next step: update the diagram in Penpot, then Jesus pushes.
+
 ## 2026-12-11 resident of Lima, open to remote roles
 
 - Done: the hero, CV, preview image and structured data say Lima; the hero and contact offer remote roles; both languages (canvases 001, 003, 013). Story 001's fourth criterion reworded with Jesus's approval.
