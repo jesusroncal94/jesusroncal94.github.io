@@ -189,3 +189,11 @@ none; cases declare `og:type` `article` and every other page `website`; builder 
 pass and the check fails on a missing or broken block; Lighthouse passes in CI (#19, #20); the
 Rich Results Test reports the profile page and the article with no errors, and after #20 with
 no warnings. **Story 013 is closed.**
+
+## Sync — 2026-12-11 (Lima, Peru)
+
+The export's city is now "Lima, Peru", so `COUNTRIES` in `structured-data.ts` gains `Peru: 'PE'`
+and the home pages' address is `Lima` / `PE`, read in the built `/` and `/es/`. "Lima, Peru" was the
+test's example of a city without a country code; with Jesus's approval it is now "Bogotá, Colombia",
+and a new assertion covers Lima. The other checks are in [canvas 001](001-twenty-second-scan.md),
+"Sync — 2026-12-11".

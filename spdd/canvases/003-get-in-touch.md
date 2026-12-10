@@ -269,3 +269,8 @@ Found while building story 014, by a keyboard run in Chromium, Firefox and WebKi
   30 of 30 in the three engines, and the cold WebKit home run 3 of 3.
 - **Rule.** [norms.md](norms.md), under "Hidden means hidden to the keyboard too": an element
   that hides itself never strands focus, and does not rely on an observer alone.
+
+## Sync — 2026-12-11 (remote roles)
+
+`contact.lede` now offers remote roles in Latin America and worldwide, and `contact.ledeShort`
+remote roles worldwide. The approved texts and the checks are in [canvas 001](001-twenty-second-scan.md), "Sync — 2026-12-11".
