@@ -2,19 +2,19 @@ displayName: Jesús Roncal
 monogram: jr
 
 hero:
-  status: Abierto a roles de AI Engineer · UE
+  status: Abierto a AI Engineer · Remoto
   headlineLead: Creo sistemas LLM
   headlineAccent: que resisten en producción.
   lede: >-
     Senior Software Engineer, AI & Backend. Ocho años construyendo sistemas backend; los
     últimos cuatro, llevando pipelines multiagente, RAG y de evaluación a usuarios reales.
-    Medido, fundamentado y atento al coste. Con base en Milán.
+    Medido, fundamentado y atento al coste. Residente en Lima, Perú.
   ledeShort: >-
     Ocho años en backend; los últimos cuatro, llevando pipelines multiagente, RAG y de
     evaluación a usuarios reales.
   role: AI & Backend
   portraitAlt: Jesús Roncal sonriendo frente a un arco de ladrillo en un día soleado
-  portraitCaption: Milán, IT · ES / EN / IT
+  portraitCaption: Lima, Perú · ES / EN / IT
   badges:
     - eyebrow: Ahora
       title: AI Engineer · Intercorp
@@ -159,8 +159,8 @@ principles:
 contact:
   headlineLead: Construyamos algo
   headlineAccent: que aguante.
-  lede: Abierto a roles de AI Engineer, Senior Backend y Tech Lead en toda la UE, en remoto o presencial en Milán.
-  ledeShort: Abierto a roles de AI Engineer, Senior Backend y Tech Lead en toda la UE.
+  lede: Abierto a roles remotos de AI Engineer, Senior Backend y Tech Lead en Latinoamérica y el resto del mundo.
+  ledeShort: Abierto a roles remotos de AI Engineer, Senior Backend y Tech Lead en todo el mundo.
   sourceUrl: https://github.com/jesusroncal94/jesusroncal94.github.io
 
 privacy:

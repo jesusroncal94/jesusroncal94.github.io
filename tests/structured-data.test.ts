@@ -52,10 +52,11 @@ describe('structured data', () => {
 
   it('splits the profile city into a locality and a country code', () => {
     expect(placeOf('Milan, Italy')).toEqual({ city: 'Milan', country: 'IT' });
+    expect(placeOf('Lima, Peru')).toEqual({ city: 'Lima', country: 'PE' });
   });
 
   it('fails on a city whose country has no code', () => {
-    expect(() => placeOf('Lima, Peru')).toThrow('Lima, Peru');
+    expect(() => placeOf('Bogotá, Colombia')).toThrow('Bogotá, Colombia');
   });
 
   it('keeps a closing script tag in the content inside the string', () => {
