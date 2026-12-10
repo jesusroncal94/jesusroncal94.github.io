@@ -1,6 +1,10 @@
-import { publicProfileSchema, type PublicProfile, type Role } from './schema';
+import { publicProfileSchema, type PublicProfile, type Role, type SkillBadge } from './schema';
 
 const ROLE_HEADING = /^(.+?) — (.+?) \((\d{4}(?:-\d{2})?) to (\d{4}(?:-\d{2})?|present)\)$/;
+// The issuer is one to three capitalised words, so a remark typed into the line is refused, not published.
+const SKILL_BADGE = /^\[(.+?)\]\((\S+)\), skill badge — ([A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,2}), ([A-Z][a-z]{2}) (\d{4})$/;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const BADGES_HEADING = 'Education & Certifications';
 
 export function stripComments(markdown: string): string {
   return markdown.replace(/<!--[\s\S]*?-->/g, '');
@@ -97,13 +101,26 @@ export function parseProfile(markdown: string): PublicProfile {
 export interface Cv {
   summary: string;
   roles: { id: string; bullets: string[] }[];
+  skillBadges?: SkillBadge[];
 }
 
 // Phone numbers in either international or grouped local form, and any email address: none may
 // leave cv-base.md, whose contact section is never read.
 const PRIVATE_PATTERNS = [/\+\d[\d\s().-]{6,}\d/, /\b\d{3}[\s.-]\d{3}[\s.-]\d{3,4}\b/, /[\w.+-]+@[\w-]+\.[\w.-]+/];
 
-// Reads only the summary and the role bullets of cv-base.md.
+// Only skill badges: any other bullet in the section, or a badge called a certification, is an error.
+export function parseSkillBadges(text: string): SkillBadge[] {
+  return bullets(text).map((line) => {
+    const match = /certif/i.test(line) ? null : SKILL_BADGE.exec(line);
+    const month = match ? MONTHS.indexOf(match[4]) + 1 : 0;
+    if (!match || !month) throw new Error(`Unrecognised skill badge: ${line.slice(0, 40)}…`);
+
+    const [, name, url, issuer, , year] = match;
+    return { name, url, issuer, date: `${year}-${String(month).padStart(2, '0')}` };
+  });
+}
+
+// Reads only the summary, the role bullets and the skill badges of cv-base.md.
 export function parseCv(markdown: string): Cv {
   const source = stripComments(markdown);
   const summary = section(source, ['CV', 'Summary'])
@@ -117,11 +134,14 @@ export function parseCv(markdown: string): Cv {
     bullets: bullets(experience.split(/^### .*$/m)[index + 1]).map((line) => line.replace(/\*\*/g, '')),
   }));
 
-  for (const text of [summary, ...roles.flatMap(({ bullets }) => bullets)]) {
+  const skillBadges = hasHeading(source, BADGES_HEADING) ? parseSkillBadges(section(source, ['CV', BADGES_HEADING])) : undefined;
+
+  const badgeTexts = (skillBadges ?? []).flatMap(({ name, issuer }) => [name, issuer]);
+  for (const text of [summary, ...roles.flatMap(({ bullets }) => bullets), ...badgeTexts]) {
     if (PRIVATE_PATTERNS.some((pattern) => pattern.test(text))) throw new Error(`Private detail in the CV text: ${text.slice(0, 40)}…`);
   }
   if (!summary) throw new Error('The CV has no summary');
-  return { summary, roles };
+  return { summary, roles, skillBadges };
 }
 
 // The CV's text joins the profile role by role; a role in one file and not the other is an error.
@@ -134,12 +154,17 @@ export function mergeCv(profile: PublicProfile, cv: Cv): PublicProfile {
     ...profile,
     summary: cv.summary,
     roles: profile.roles.map((role, index) => ({ ...role, bullets: cv.roles[index].bullets })),
+    skillBadges: cv.skillBadges,
   });
 }
 
 function parseHeading(line: string): { level: number; title: string } | null {
   const match = /^(#{1,6}) (.+?)\s*$/.exec(line);
   return match ? { level: match[1].length, title: match[2] } : null;
+}
+
+function hasHeading(text: string, title: string): boolean {
+  return text.split('\n').some((line) => parseHeading(line)?.title === title);
 }
 
 function headingsOfLevel(text: string, level: number): string[] {

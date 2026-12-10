@@ -9,4 +9,4 @@ const profile = mergeCv(parseProfile(await readFile(profilePath, 'utf8')), parse
 await writeFile(outputPath, `${JSON.stringify(profile, null, 2)}\n`);
 
 const bullets = profile.roles.reduce((total, role) => total + (role.bullets?.length ?? 0), 0);
-console.log(`Exported ${profile.roles.length} roles, the CV summary and ${bullets} bullets to ${outputPath}`);
+console.log(`Exported ${profile.roles.length} roles, the CV summary, ${bullets} bullets and ${profile.skillBadges?.length ?? 0} skill badges to ${outputPath}`);

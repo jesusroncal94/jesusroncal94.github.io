@@ -110,6 +110,20 @@
       "year": 2019
     }
   ],
+  "skillBadges": [
+    {
+      "name": "Engineer AI Agents with Agent Development Kit (ADK)",
+      "url": "https://www.credly.com/badges/aadc707a-8b76-42e5-9e89-7064c5a0f1b1",
+      "issuer": "Google Cloud",
+      "date": "2026-11"
+    },
+    {
+      "name": "Develop GenAI Apps with Gemini and Streamlit",
+      "url": "https://www.credly.com/badges/893cbe43-3953-41ca-bd9d-7bf5e04cb1a0",
+      "issuer": "Google Cloud",
+      "date": "2026-11"
+    }
+  ],
   "skills": [
     {
       "group": "Languages",
@@ -188,6 +202,7 @@
         "LangGraph",
         "LangFuse",
         "Spring AI",
+        "Google ADK",
         "MCP",
         "Claude Code"
       ]

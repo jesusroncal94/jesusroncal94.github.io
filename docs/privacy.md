@@ -14,7 +14,7 @@ allow-list:
 - from `profile.md`: the name, headline, city, the public email, LinkedIn and GitHub, the roles,
   education, skills and languages;
 - from `cv-base.md`: the summary and the role bullets, word for word, so the site's CV says what
-  Jesus sends.
+  Jesus sends, and the skill badges (name, Credly link, issuer and month).
 
 It strips HTML comments first, and refuses any phone number or email address in the CV text.
 
