@@ -17,7 +17,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const { cv } = await getSite(locale);
-const { name, headline, city, contact, roles, education, skills, languages } = profile;
+const { name, headline, city, contact, roles, education, skillBadges, skills, languages } = profile;
 
 // The text is cv-base.md's, through the export; other languages show its reviewed translation.
 const text = (source: string) => cvText(source, cv);
@@ -74,6 +74,14 @@ const display =(url: string) => decodeURIComponent(url.replace(/^https?:\/\/(www
           <p class="period">{year}</p>
         </div>
       ))}
+      {skillBadges.map(({ name, url, issuer, date }) => (
+        <div class="role badge">
+          <p>
+            <a href={url}>{name}</a> <span class="muted">— {issuer}, {t('cv.skillBadge')}</span>
+          </p>
+          <p class="period">{formatMonth(date, locale)}</p>
+        </div>
+      ))}
     </section>
 
     <section>
@@ -82,7 +90,7 @@ const display =(url: string) => decodeURIComponent(url.replace(/^https?:\/\/(www
         {skills.map(({ group, items }) => (
           <div>
             <dt>{l(group)}</dt>
-            <dd>{items.join(', ')}</dd>
+            <dd>{items.map(l).join(', ')}</dd>
           </div>
         ))}
       </dl>
@@ -150,7 +158,14 @@ const display =(url: string) => decodeURIComponent(url.replace(/^https?:\/\/(www
     text-decoration: none;
   }
 
+  .badge a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 2px;
+  }
+
   @media screen {
+    .badge a,
     .contact a {
       display: inline-block;
       padding-block: 5px;

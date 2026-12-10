@@ -20,4 +20,24 @@ export const es: Record<string, string> = {
   'Native (C2)': 'Nativo (C2)',
   'Professional working proficiency (C1)': 'Competencia profesional (C1)',
   'Elementary (A2)': 'Básico (A2)',
+  'event-driven workflows': 'flujos de trabajo orientados a eventos',
+  'n8n orchestration': 'orquestación con n8n',
+  'Terraform and Kubernetes (working knowledge)': 'Terraform y Kubernetes (conocimientos prácticos)',
+  'Multi-agent orchestration': 'Orquestación multiagente',
+  'prompt engineering (few-shot, chain-of-thought, eval-driven)': 'prompt engineering (few-shot, chain-of-thought, guiado por evals)',
+  'LLM evaluation (LLM-as-judge, quality gates)': 'evaluación de LLM (LLM-as-judge, gates de calidad)',
+  'AI cost governance': 'gobernanza del coste de IA',
 };
+
+// Skills that stay in English: products, technologies and usual technical terms. A skill in neither
+// list stops the build, so a new or reworded one is never shown in English by accident.
+export const esKeptInEnglish: ReadonlySet<string> = new Set([
+  'Python', 'Go', 'Java', 'TypeScript / Node.js', 'PHP', 'SQL', 'Bash', 'FastAPI', 'Django', 'Flask',
+  'Spring Boot', 'Laravel', 'CodeIgniter', 'REST', 'GraphQL', 'gRPC', 'WebSocket', 'SQLAlchemy', 'Alembic',
+  'AWS SQS', 'Google Cloud Pub/Sub', 'Celery', 'Redis', 'AWS (ECS, EC2, RDS, S3, SQS, Cognito, IAM/SSO)',
+  'GCP (Cloud Run, Vertex AI, Cloud SQL, Pub/Sub)', 'Docker', 'CI/CD (GitHub Actions)', 'PostgreSQL',
+  'Elasticsearch', 'Qdrant', 'pgvector', 'Typesense', 'Neo4j', 'RAG', 'Anthropic Claude',
+  'Google Gemini / Vertex AI', 'OpenAI / Azure OpenAI', 'LangChain', 'LangGraph', 'LangFuse', 'Spring AI',
+  'Google ADK', 'MCP', 'Claude Code', 'Grafana', 'Sentry', 'PostHog', 'GitHub Actions', 'CI/CD', 'React',
+  'Next.js (App Router)', 'TypeScript', 'Tailwind / shadcn/ui', 'Yjs / CRDT',
+]);

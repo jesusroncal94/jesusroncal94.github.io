@@ -66,6 +66,7 @@ export const en = {
   'cv.summary': 'Summary',
   'cv.experience': 'Experience',
   'cv.education': 'Education',
+  'cv.skillBadge': 'skill badge',
   'cv.skills': 'Skills',
   'cv.languages': 'Languages',
 

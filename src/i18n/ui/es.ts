@@ -68,6 +68,7 @@ export const es: Record<UiKey, string> = {
   'cv.summary': 'Resumen',
   'cv.experience': 'Experiencia',
   'cv.education': 'Formación',
+  'cv.skillBadge': 'insignia de habilidad',
   'cv.skills': 'Habilidades',
   'cv.languages': 'Idiomas',
 

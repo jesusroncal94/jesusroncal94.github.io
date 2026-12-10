@@ -1,7 +1,8 @@
 import { publicProfileSchema, type PublicProfile, type Role, type SkillBadge } from './schema';
 
 const ROLE_HEADING = /^(.+?) — (.+?) \((\d{4}(?:-\d{2})?) to (\d{4}(?:-\d{2})?|present)\)$/;
-const SKILL_BADGE = /^\[(.+?)\]\((\S+)\), skill badge — (.+), ([A-Z][a-z]{2}) (\d{4})$/;
+// The issuer is one to three capitalised words, so a remark typed into the line is refused, not published.
+const SKILL_BADGE = /^\[(.+?)\]\((\S+)\), skill badge — ([A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,2}), ([A-Z][a-z]{2}) (\d{4})$/;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const BADGES_HEADING = 'Education & Certifications';
 
@@ -107,10 +108,10 @@ export interface Cv {
 // leave cv-base.md, whose contact section is never read.
 const PRIVATE_PATTERNS = [/\+\d[\d\s().-]{6,}\d/, /\b\d{3}[\s.-]\d{3}[\s.-]\d{3,4}\b/, /[\w.+-]+@[\w-]+\.[\w.-]+/];
 
-// Only skill badges: any other bullet in the section is an error, never published as a badge.
+// Only skill badges: any other bullet in the section, or a badge called a certification, is an error.
 export function parseSkillBadges(text: string): SkillBadge[] {
   return bullets(text).map((line) => {
-    const match = SKILL_BADGE.exec(line);
+    const match = /certif/i.test(line) ? null : SKILL_BADGE.exec(line);
     const month = match ? MONTHS.indexOf(match[4]) + 1 : 0;
     if (!match || !month) throw new Error(`Unrecognised skill badge: ${line.slice(0, 40)}…`);
 
