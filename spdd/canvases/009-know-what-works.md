@@ -480,3 +480,20 @@ Pending 9 of the analysis, approved by Jesus on 2026-10-05.
 
 **Done when, closed:** every conversion event has now been seen arriving from the published
 site. Still watched: pending 10, the page view dropped on 2026-10-03.
+
+## Sync — 2026-12-21 (pending 10 closed as noise)
+
+Decision 10 of the analysis, confirmed by Jesus on 2026-12-21. No code, copy or PostHog setting
+changes. It supersedes the "still watched" notes in the Syncs above.
+
+- **Read through the connector** on 2026-12-21, read only: `system.ingestion_warnings` since
+  2026-10-03 still holds only the three known `cookieless_missing_user_agent` warnings, one of
+  them after the fix.
+- **Real page views since the fix** (2026-10-03T09:36Z), untagged `$pageview` events: 115, so
+  1 of 116 was dropped (0.9%).
+- **The 115 is inflated.** 56 of them come in seven identical bursts of 8, on 2026-10-31,
+  2026-11-02, 2026-11-05 and 2026-11-13, which open `/`, `/work/01-evals/` and `/work/04-freya/`
+  almost at once. They look automated; their origin is not identified. Without them, 1 of 60 was
+  dropped (1.7%).
+- **Not verified:** no event has arrived since the last merge (`e987406`, 2026-12-10T23:52Z), so
+  the tracker has not been seen working on that version.
