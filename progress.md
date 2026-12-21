@@ -8,12 +8,12 @@ Newest entry first. At most five lines per session (ten for a handoff). Move old
 - Story 005 (Ask the portfolio) is on hold since 2026-10-01; retrieval work continues in `rag-bm25-search`, and a fifth case study waits for a larger eval measured over several runs.
 - Custom domain `jesusroncal.dev` dropped on 2026-09-30; the site stays on `jesusroncal94.github.io`.
 
-## 2026-12-21 pending 10 closed as noise
+## 2026-12-21 pending 10 closed as noise, tracker verified
 
-- Done: decision 10 recorded in the Phase 4 analysis and canvas 009: one page view dropped since the fix, no new warning, no code change.
-- Verified with: read-only PostHog queries and `docker compose run --rm test` (31 files, 445 tests). Lighthouse and layout checks not run: no site file changed.
-- Open issues: seven automated-looking bursts (56 page views) carry no test tag, origin unknown; no event seen since PR 61 was merged.
-- Next step: Jesus reviews, pushes and merges.
+- Done: decision 10 recorded in the Phase 4 analysis and canvas 009 (PR 62): one page view dropped since the fix, no new warning, no code change. A tagged verification visit by Jesus confirmed the tracker on the published site, unchanged in code since PR 61.
+- Verified with: read-only PostHog queries, the tagged `$pageview` at 20:37:26 UTC with no ingestion warning, and `docker compose run --rm test` (31 files, 445 tests). Lighthouse and layout checks not run: no site file changed.
+- Open issues: seven automated-looking bursts (56 page views) carry no test tag, origin unknown; two untagged visits at 20:33 and 20:36 UTC, most likely Jesus, count as real traffic.
+- Next step: Jesus pushes and merges this entry.
 
 ## 2026-12-11 skill badges and Spanish skills on the CV
 
