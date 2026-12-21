@@ -198,4 +198,7 @@ on both insights.
 **✅ Approved on 2026-10-05 — 9, the verification visit.** Direction 2, run that day after
 decision 8 was applied; the result is in the Sync of canvas 009.
 
-**⚠️ Pending — 10, the dropped page view.** Direction 3, recorded in canvas 009 and watched.
+**✅ Decision 10 — The dropped page view.** Confirmed 2026-12-21: closed as noise, with no code
+change and no placeholder. One page view was dropped since the fix, against 59
+recorded outside the automated-looking bursts, and no new warning has appeared since
+2026-10-03; the figures are in the Sync of canvas 009.

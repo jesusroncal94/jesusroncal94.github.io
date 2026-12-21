@@ -8,6 +8,13 @@ Newest entry first. At most five lines per session (ten for a handoff). Move old
 - Story 005 (Ask the portfolio) is on hold since 2026-10-01; retrieval work continues in `rag-bm25-search`, and a fifth case study waits for a larger eval measured over several runs.
 - Custom domain `jesusroncal.dev` dropped on 2026-09-30; the site stays on `jesusroncal94.github.io`.
 
+## 2026-12-21 pending 10 closed as noise
+
+- Done: decision 10 recorded in the Phase 4 analysis and canvas 009: one page view dropped since the fix, no new warning, no code change.
+- Verified with: read-only PostHog queries and `docker compose run --rm test` (31 files, 445 tests). Lighthouse and layout checks not run: no site file changed.
+- Open issues: seven automated-looking bursts (56 page views) carry no test tag, origin unknown; no event seen since PR 61 was merged.
+- Next step: Jesus reviews, pushes and merges.
+
 ## 2026-12-11 skill badges and Spanish skills on the CV
 
 - Done: the export brings two Google Cloud skill badges and Google ADK; the CV shows them in both languages, and the Spanish CV translates its general skills; the `privacy-boundary` diagram names the badges (canvas 019).
