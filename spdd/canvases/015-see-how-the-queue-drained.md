@@ -239,3 +239,8 @@ it, in English and in Spanish:
 
 Checks are in the 2026-10-26 sync of [canvas 019](019-one-cv-wherever-it-comes-from.md); on the
 production build both case 03 grids measure 84 × 42 px plus 72 × 6 px, that is 98 + 12 dots.
+
+## Sync — 2026-12-30
+
+Case 03 no longer says "4 repos"; the queue detail is "110+ PRs". The reasons and the approval are
+in the incident of the same day in [canvas 002](002-case-study-deep-dive.md).

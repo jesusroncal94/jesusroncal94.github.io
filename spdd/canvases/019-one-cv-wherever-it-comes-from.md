@@ -330,3 +330,11 @@ reach the site's CV through the export, and the Spanish CV no longer shows gener
 - `/cv/` and `/es/cv/` have no overflow at the 12 widths; the badge links are 27 px tall on screen.
 - Both Credly links open a public page with the badge's name, issued by Google Cloud to Jesús Roncal.
 - **Not run locally:** Lighthouse; it runs in the pull request's CI.
+
+## Sync — 2026-12-30 (both employers re-verified, Zutun separated)
+
+`cv-base.md` was rewritten from the full evidence of both employers (`cv-manager` `88e89c8`). The
+re-export brings 8 roles, the summary and 27 bullets. Intercorp starts in January 2025, and Zutun is
+its own role. **✅ Approved on 2026-12-30:** Jesus approved the Spanish of every new or changed
+text, five of them shortened so the Spanish PDF stays at two pages, and the change of the expected
+count in `tests/cv-translations.test.ts` from 24 to 28.

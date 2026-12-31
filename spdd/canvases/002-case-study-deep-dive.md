@@ -326,3 +326,41 @@ incident):
 the new wording, credits the team and has bulleted lists. Both home pages show the new summary.
 None of the old wording is left on these pages. The CV PDFs were not inspected; they are built
 from the same corrected YAML in the same deploy.
+
+## Incident — 2026-12-30 (claims the evidence does not support)
+
+**What happened.** `cv-manager` re-read both employers' repositories and rewrote `profile.md` and
+`cv-base.md` (`88e89c8`). The home page and the four cases still made claims that the evidence does
+not support:
+- case 04 credited Jesus with co-architecting Freya's AI layer and writing the "hourglass" model;
+- case 01 and the first metric used 45.6% → 100% conformance, and described the evaluation as a
+  release gate, when it was run by hand;
+- case 02 said the production and staging credentials were split;
+- case 03 and the second metric said "4 repos", and called him Reeve's only release gate;
+- the hero said "multi-agent, RAG and eval pipelines".
+
+**Fix, in English and Spanish.** Case 04 is rewritten around his own work (model routing, project
+isolation, cost tracking, the repair of 91 duplicate groups) and has no diagram. Case 01 tells one
+regression and its schema fix, with the `gate` glyph in the last stage. Case 02 drops the
+credentials and adds the Slack alert. Case 03 drops the repository count. On the home page, the
+first metric is the unit engine's 180 s → 46 s, the hero and the palette question follow, and
+experience gains Zutun. **✅ Approved on 2026-12-30:** Jesus approved every text; the rows are in
+[the review](../reviews/004a-es.md).
+
+**In the code.** A period inside one year shows that year once ("2024", not "2024 — 2024"). Below
+360 px the before and after values may wrap, because "91 grupos duplicados" was 4 px too wide.
+The `compare` and hourglass glyphs stay in the code with their tests, unused.
+
+**Wording, 2026-12-31 (✅ approved by Jesus).** Spanish uses "costo" throughout. Two principles no
+longer claim a measurement beside every limit, or a cost dashboard from day one. In Spanish, two
+metric labels are shorter so that the cards align and nothing leaves its card.
+
+**Superseded.** Parts of the criteria of stories 001 (its example metric), 016 (45.6% and 100%) and
+018 (the hourglass on case 04) no longer describe the site. The stories and
+`acceptance/features.json` are unchanged: Jesus decides how to retire them.
+
+**Checks, on the production build:** 438 tests pass; links, previews and structured data are valid
+on 15 pages; both CV PDFs are two pages; no page overflows at the 12 widths, on both home pages and
+the eight case pages. A fresh-context review found no wording that differs from the approved texts.
+**Not run locally:** Lighthouse, which runs in the pull request's CI, and a comparison with the
+Penpot frames, which still show the old texts.
