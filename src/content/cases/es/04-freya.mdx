@@ -4,66 +4,33 @@ roleId: mindfortress-inc
 organisation: MindFortress
 product: Freya
 role: Tech Lead
-title: Un compañero de escritura que nunca pierde el hilo
-summary: Co-diseñé la arquitectura de un compañero de escritura con IA en torno a un modelo en "reloj de arena" (muchos canales de entrada, una única base de conocimiento solo con hechos, generación de prosa) y preparé su capa de IA para producción.
-before: 7 agentes
-after: 1 grafo narrativo
-stack: [FastAPI, pgvector, Yjs / CRDT]
-keywords: [freya, agentes, multiagente, grafo de conocimiento, arquitectura, crdt, escritura, reloj de arena]
-mechanism:
-  label: Cómo está formado el reloj de arena
-  stages:
-    - glyph: channels
-      label: Canales
-      detail: 4 vías de entrada
-      sentence: "El autor alimenta la historia por cuatro canales: creación por voz, preguntas guiadas, entrevistas con personajes e importación de manuscritos."
-    - glyph: inbound
-      label: Entrada
-      detail: 3 subagentes
-      sentence: Unos subagentes de entrada extraen, resumen y estructuran lo que llega.
-    - glyph: facts
-      label: Hechos
-      detail: solo hechos
-      sentence: "El resultado va a una única base de conocimiento que solo guarda hechos: la cintura estrecha."
-    - glyph: outbound
-      label: Salida
-      detail: 3 subagentes
-      sentence: La generación de prosa se apoya en esa base, y unos subagentes de salida generan, validan y enriquecen el resultado, lo que cierra el ciclo.
+title: Que un asistente de escritura con IA resista en producción
+summary: "Como Technical Lead diseñé el enrutamiento de modelos de un asistente de escritura con IA y reforcé su capa de IA: aislamiento por proyecto, registro real de costos y una reparación de datos que no borró nada."
+before: 91 grupos duplicados
+after: 0 filas borradas
+stack: [FastAPI, PostgreSQL, SQLAlchemy]
+keywords: [freya, enrutamiento de modelos, fiabilidad, concurrencia, reparación de datos, costo, escritura]
 ---
 
 <h2 id="problem">Problema</h2>
 
-Freya es un compañero de escritura con IA para novelistas. Una novela es larga, y los hechos que la sostienen están repartidos en cientos de páginas. Un compañero de escritura que pierde la pista de cualquiera de ellos se convierte en una cosa más que el autor tiene que revisar.
+Freya es un asistente de escritura con IA para novelistas, creado por un equipo. Usa IA para trabajos muy distintos, del chat a la prosa larga, y varios pueden ejecutarse a la vez sobre el mismo libro.
 
-Eso hace de la consistencia el requisito central, no una funcionalidad: cada sugerencia tiene que concordar con el libro hasta ese punto.
+Eso crea dos riesgos. Cada función puede acabar eligiendo su propio modelo y ocultando su propio costo. Y dos trabajos que escriben al mismo tiempo pueden dejar el mismo capítulo dos veces en la base de datos.
 
 <h2 id="approach">Enfoque</h2>
 
-Como Technical Lead, co-diseñé la capa de IA de Freya y escribí su modelo de arquitectura, el "reloj de arena": muchas entradas, una sola fuente de verdad y prosa a la salida.
+Como Technical Lead ayudé a dar forma a la capa de IA en discusiones de diseño, revisiones de código y correcciones. Los agentes, la recuperación de contexto y el grafo de conocimiento los construyeron sobre todo compañeros. Estas partes fueron mías:
 
-<Mechanism {...frontmatter.mechanism} before={frontmatter.before} after={frontmatter.after} locale={props.locale} />
+- un módulo de enrutamiento que asigna un modelo a cada tarea de IA, 33 al crearlo, en lugar de decisiones repartidas por el código;
+- aislamiento por proyecto en el chat, para que un libro no se mezcle con otro;
+- registro real de tokens y costos en las respuestas en streaming;
+- con el equipo, llamadas de IA bloqueantes fuera del event loop.
 
-El autor alimenta la historia por varios canales: creación por voz, preguntas guiadas, entrevistas con personajes e importación de manuscritos. Unos subagentes de entrada extraen, resumen y estructuran lo que llega, y el resultado va a una única base de conocimiento que solo guarda hechos. La generación de prosa se apoya en esa base. Unos subagentes de salida generan, validan y enriquecen el resultado, y así se cierra el ciclo.
-
-El equipo construyó la plataforma sobre ese modelo:
-
-- siete agentes de chat especializados con recuperación sobre la biblia de la historia;
-- un pipeline de guardas tras cada generación;
-- un grafo de conocimiento con 33 tipos de relación, incluido el seguimiento epistémico de "quién sabe qué";
-- coedición en tiempo real con CRDTs de Yjs sobre WebSocket.
-
-Por debajo hay un backend FastAPI con más de 900 endpoints, más de 180 modelos de datos y pgvector, que integra modelos de Claude (Sonnet y Opus) y de OpenAI.
-
-Mi propio código hizo que esa capa aguantara en producción:
-
-- un único enrutador de modelos para todos los agentes, con enrutamiento consciente de las políticas de contenido;
-- aislamiento y autorización por proyecto en las consultas de chat y de manuscritos;
-- errores de streaming saneados;
-- seguimiento real de tokens y costes en streaming;
-- las llamadas de IA bloqueantes, fuera del event loop.
+Con los duplicados, primero medí: 14 grupos de capítulos y 77 de escenas. Cualquier fila podía contener palabras de un autor, así que la migración las renumeró y no borró ninguna. Después, las restricciones en la base de datos y una creación segura ante concurrencia evitaron nuevos duplicados.
 
 <h2 id="result">Resultado</h2>
 
-Muchas entradas, un único almacén de hechos y prosa a la salida: la forma sobre la que se construyó la capa de IA de Freya, lista para producción.
+Los modelos se eligen en un solo lugar, las respuestas en streaming informan de lo que cuestan y se repararon 91 grupos de duplicados sin borrar una fila.
 
-Volvería a tomar la misma decisión para cualquier asistente que deba mantenerse consistente a lo largo de un documento extenso: una cintura estrecha. Sea cual sea la entrada, primero se convierte en hechos, y la generación solo lee de ellos.
+La próxima vez empezaría por las restricciones. Una regla en la base de datos cuesta menos que una reparación, y se cumple sin importar cuántos trabajos se ejecuten a la vez.

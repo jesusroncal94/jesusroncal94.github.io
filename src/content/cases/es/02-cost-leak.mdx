@@ -4,11 +4,11 @@ roleId: mindfortress-inc
 organisation: MindFortress
 role: Tech Lead
 title: Encontrar el gasto de IA que nadie sabía explicar
-summary: Una partida de gasto sin dueño costaba unos $16 al día. La rastreé hasta un worker de staging obsoleto que trabajaba contra la base de datos de producción, entregué una protección en el código y separé las credenciales de producción y staging.
+summary: Una partida de gasto sin dueño costaba unos $16 al día. La rastreé hasta un worker de staging obsoleto que trabajaba contra la base de datos de producción y entregué una protección en el código.
 before: ~$16/día
 after: protegido
 stack: [Python, Railway, Análisis de causa raíz]
-keywords: [coste, gasto, fuga, dinero, staging, credenciales, producción, depuración]
+keywords: [costo, gasto, fuga, dinero, staging, producción, depuración]
 mechanism:
   label: Cómo se rastreó y cerró la fuga
   stages:
@@ -26,13 +26,13 @@ mechanism:
       sentence: El origen era un worker de staging obsoleto que trabajaba contra la base de datos de producción.
     - glyph: gate
       label: Protección
-      detail: protección + credenciales separadas
-      sentence: Una protección en el código impide que se repita, y producción y staging ya no comparten credenciales.
+      detail: protección en el código
+      sentence: El gasto se detuvo al corregir la causa, y una protección en el código rechaza un análisis que no tenga dueño.
 ---
 
 <h2 id="problem">Problema</h2>
 
-Como Technical Lead en MindFortress era responsable de la salud de los entornos y de los despliegues de dos productos de IA. Una partida de su gasto en IA no tenía dueño: unos $16 al día que ningún usuario ni proyecto justificaba.
+Como Technical Lead en MindFortress trabajé en dos productos de IA. Una alerta en Slack mostró que una partida de su gasto de IA no tenía dueño: unos $16 al día que ningún usuario ni proyecto explicaba.
 
 Una fuga de ese tamaño es fácil de tolerar. También es señal de que algo en producción está haciendo un trabajo que nadie pidió, y sea lo que sea, no se va a quedar pequeño por sí solo.
 
@@ -42,10 +42,10 @@ Lo traté como un bug con un número asociado. En lugar de adivinar adónde pod�
 
 <Mechanism {...frontmatter.mechanism} before={frontmatter.before} after={frontmatter.after} locale={props.locale} />
 
-Pararlo una vez no habría sido un arreglo, porque las condiciones que lo originaron podían volver. Así que entregué una protección en el código para que la misma situación no se repita, y separé las credenciales de producción y staging.
+Detenerla una vez no habría sido una solución, porque las condiciones que la causaron podían volver. Por eso entregué una protección en el código que se niega a ejecutar un análisis sin dueño.
 
 <h2 id="result">Resultado</h2>
 
-La fuga quedó rastreada hasta el worker que la causaba, protegida en el código, y producción y staging dejaron de compartir credenciales. Formó parte de un esfuerzo del equipo para atribuir cada llamada a un LLM a un usuario o a un proyecto.
+La fuga se rastreó hasta el worker que la causaba, y el gasto se detuvo al corregirla. Fue parte de un esfuerzo del equipo por atribuir cada llamada a un LLM a un usuario o proyecto.
 
-La protección convierte un coste silencioso y recurrente en un fallo que se vería de inmediato. El hábito de fondo es el que aplico a cualquier sistema de IA que llevo: el gasto es una métrica como la latencia, y un número que nadie sabe explicar es un incidente esperando nombre.
+La protección convierte un costo silencioso y recurrente en un fallo que se vería de inmediato. El hábito de fondo es el que aplico a cualquier sistema de IA que llevo: el gasto es una métrica como la latencia, y un número que nadie sabe explicar es un incidente esperando nombre.

@@ -5,7 +5,7 @@ organisation: MindFortress
 product: Reeve
 role: Tech Lead
 title: 110+ queued PRs cleared in 30 hours
-summary: Parallel Claude Code agents in isolated worktrees stacked the queue into PR chains across 4 repos; serial merge gates decided what merged.
+summary: Parallel Claude Code agents in isolated worktrees stacked the queue into PR chains; serial merge gates decided what merged.
 before: 110+ queued
 after: '0'
 stack: [Claude Code, GitHub Actions, pytest]
@@ -15,8 +15,8 @@ mechanism:
   stages:
     - glyph: queue
       label: Queue
-      detail: 110+ PRs in 4 repos
-      sentence: More than 110 pull requests waited across 4 repositories, and every merge moved the base under the rest.
+      detail: 110+ PRs
+      sentence: More than 110 pull requests waited, and every merge moved the base under the rest.
     - glyph: lanes
       label: Agents
       detail: a worktree each
@@ -34,8 +34,8 @@ mechanism:
 ## Problem
 
 Reeve is an AI commerce-growth platform, and its MVP was waiting on a queue of more than 110
-pull requests across 4 repositories. I was Reeve's release gate, so clearing that queue was
-my job — without letting speed lower the bar for what reaches production.
+pull requests. I was one of Reeve's release gates, so clearing that queue was my job — without
+letting speed lower the bar for what reaches production.
 
 A queue that size fights itself. Every merge moves the base under the pull requests behind
 it.
@@ -51,13 +51,12 @@ they never stepped on each other. They assembled dependent changes into stacked 
 that could land in order.
 
 Admission stayed serial. Every pull request passed a merge gate before it merged: the tests
-ran on every merge result, on a sharded Docker replica of CI. Along the way I fixed security
-findings as well.
+ran on every merge result, on a sharded Docker replica of CI. Security findings were
+fixed before merge.
 
 ## Result
 
 The whole queue, more than 110 pull requests, was cleared in about 30 hours. The agents
 supplied the throughput; the serial gate supplied the safety.
 
-It is the same role I held day to day as Reeve's release gate: 1,900+ pull requests merged,
-mostly teammates'.
+It is the same role I held day to day: 1,900+ pull requests merged, mostly teammates'.

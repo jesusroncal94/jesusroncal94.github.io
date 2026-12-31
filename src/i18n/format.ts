@@ -22,5 +22,5 @@ export function formatDate(isoDate: string, locale: Locale): string {
 export function formatPeriod(start: string, end: string | null, locale: Locale): string {
   const yearOf = (value: string) => value.slice(0, 4);
   const until = end ? yearOf(end) : useTranslations(locale)('period.now');
-  return `${yearOf(start)} — ${until}`;
+  return yearOf(start) === until ? until : `${yearOf(start)} — ${until}`;
 }

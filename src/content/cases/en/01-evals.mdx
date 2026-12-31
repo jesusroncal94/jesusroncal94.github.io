@@ -4,9 +4,9 @@ roleId: intercorp-management
 organisation: Intercorp
 role: AI Engineer
 title: 'Evals before vibes: fixing a prompt that drifted'
-summary: "LLM-as-judge fixtures across 5 dimensions and 19 items turned prompt changes into a measured release gate. Structural conformance: 45.6% in production before the fix, 8 of 8 test fixtures after it."
-before: 45.6%
-after: 100%
+summary: "A regression in one country's lesson plans, traced through production data to contradictory output instructions and fixed with a strict response schema: 8 of 8 test fixtures passing."
+before: 1 regression
+after: 8/8 fixtures
 stack: [Gemini 2.5 Pro, Spring AI, LLM-as-judge]
 keywords: [evals, prompt, quality, tokens, gemini, lesson plans, eval process]
 mechanism:
@@ -19,47 +19,47 @@ mechanism:
     - glyph: fixtures
       label: Fixtures
       detail: the same set each run
-      sentence: The same set of test fixtures ran against each new version.
+      sentence: The same set of test fixtures, taken from production cases, ran against a new version.
     - glyph: rubric
       label: Judge
       detail: 19 items in 5 dimensions
       sentence: An LLM-as-judge rubric scored every output on 5 dimensions and 19 items.
-    - glyph: compare
+    - glyph: gate
       label: Release
-      detail: 45.6% prod → 8/8 fixtures
-      sentence: "Each score was compared with the last version's: structural conformance went from 45.6% in production to 8 of 8 test fixtures passing, and the dashboard showed what each version cost."
+      detail: 8/8 fixtures
+      sentence: I compared the results before releasing. After the schema fix, 8 of 8 test fixtures passed.
 ---
 
 ## Problem
 
-I own the production LLM system that generates curriculum-aligned lesson plans for teachers
-in Peru, Colombia and Mexico, running on Gemini 2.5 Pro through Vertex AI. A lesson plan is
-only useful if it follows the structure its national curriculum defines, section by section.
+With the team, I design and operate the LLM system that generates curriculum-aligned lesson
+plans for teachers in Peru, Colombia, Mexico and Ecuador, running on Gemini through Vertex AI.
+A lesson plan is only useful if it follows the structure its national curriculum defines,
+section by section.
 
-Measured against that structure in production, only 45.6% of the responses conformed. Some
-responses were also bloated, spending tokens on text nobody had asked for. The cure for that is not a
-better-sounding prompt. It is a way to measure one.
+In one country, a prompt version stopped doing that. Production data showed responses with the
+wrong structure, and some were bloated, spending tokens on text nobody had asked for.
 
 ## Approach
 
-I built a set of test fixtures and an LLM-as-judge rubric that scores every output on 5
-dimensions and 19 items. Each prompt change now produces a number that can be compared with
-the last one, instead of an impression.
+I traced the regression to its cause: the prompt gave contradictory instructions about the
+output. The fix was a strict response schema with exactly the sections the platform needs.
+
+Around that work I built a set of test fixtures, a runner and an LLM-as-judge rubric that
+scores an output on 5 dimensions and 19 items. A prompt change can be compared with the
+previous version instead of judged by impression.
 
 <Mechanism {...frontmatter.mechanism} before={frontmatter.before} after={frontmatter.after} locale={props.locale} />
 
-Prompts became versioned artefacts with semantic versions, so a change is a release with a
-number rather than an edit in place. In the same system, the unit-generation engine I
-shipped keeps checks that do not need a model out of the model: deterministic guardrails
-validate the structure and detect truncated output without a single extra LLM call. And every
-call reports its tokens, cost and latency, so a change that
-improves quality but doubles the bill is visible on the dashboard before it becomes a
-surprise.
+Prompts have semantic versions, so a change is a release with a number rather than an edit in
+place. In the same system, the unit-generation engine I shipped keeps checks that do not need a
+model out of the model. And every call reports its tokens, cost and latency, so a change that
+doubles the bill is visible.
 
 ## Result
 
-Structural conformance went from 45.6% of production responses to 8 of 8 test fixtures passing
-after the fix.
+After the fix, 8 of 8 test fixtures passed the structure check.
 
-The lasting change is in how prompts ship. A new version is a measured release rather than an
-opinion: the fixtures say whether it is better, and the dashboards say what it costs.
+The evaluation has limits I now plan for. An averaged score can hide a rare, hard failure: a
+later model change passed my comparison and still let some text through in the wrong language.
+That kind of failure needs its own check, not a share of an average.

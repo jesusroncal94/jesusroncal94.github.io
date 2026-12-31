@@ -3,7 +3,7 @@ import type { UiKey } from './en';
 export const es: Record<UiKey, string> = {
   'site.title': 'Jesús Roncal — AI & Backend Engineer',
   'site.description':
-    'Senior Software Engineer, AI & Backend. Creo sistemas LLM que resisten en producción: medidos, fundamentados y atentos al coste.',
+    'Senior Software Engineer, AI & Backend. Creo sistemas LLM que resisten en producción: medidos, fundamentados y atentos al costo.',
 
   'nav.work': 'Trabajo',
   'nav.openSource': 'Código abierto',
