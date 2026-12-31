@@ -8,6 +8,13 @@ Newest entry first. At most five lines per session (ten for a handoff). Move old
 - Story 005 (Ask the portfolio) is on hold since 2026-10-01; retrieval work continues in `rag-bm25-search`, and a fifth case study waits for a larger eval measured over several runs.
 - Custom domain `jesusroncal.dev` dropped on 2026-09-30; the site stays on `jesusroncal94.github.io`.
 
+## 2026-12-30 CV and cases corrected from the verified evidence
+
+- Done: new CV export and Spanish (canvas 019); home page and four cases corrected, case 04 rewritten without the hourglass (incident in canvas 002).
+- Verified with: 32 files, 438 tests; build checks; both CV PDFs at 2 pages; no page overflow at 12 widths on both home pages and the eight case pages; a fresh-context review. Not run locally: Lighthouse and a comparison with the Penpot frames, which still show the old texts.
+- Open issues: stories 001, 016 and 018 keep criteria the site no longer meets; Jesus decides how to retire them. At 1280 px "110+ PRs · 30 h" is slightly wider than its box, inside the card.
+- Next step: Jesus reviews, pushes, adds the `human-approved` label (an existing test changed) and merges.
+
 ## 2026-12-21 pending 10 closed as noise, tracker verified
 
 - Done: decision 10 recorded in the Phase 4 analysis and canvas 009 (PR 62): one page view dropped since the fix, no new warning, no code change. A tagged verification visit by Jesus confirmed the tracker on the published site, unchanged in code since PR 61.

@@ -1,6 +1,7 @@
 export const es: Record<string, string> = {
   'Milan, Italy': 'Milán, Italia',
   'Peru - Remote': 'Perú - remoto',
+  Peru: 'Perú',
   'USA - Remote': 'EE. UU. - remoto',
   'Mexico / United Kingdom - Remote': 'México / Reino Unido - remoto',
   'Lima, Peru': 'Lima, Perú',
@@ -23,10 +24,11 @@ export const es: Record<string, string> = {
   'event-driven workflows': 'flujos de trabajo orientados a eventos',
   'n8n orchestration': 'orquestación con n8n',
   'Terraform and Kubernetes (working knowledge)': 'Terraform y Kubernetes (conocimientos prácticos)',
-  'Multi-agent orchestration': 'Orquestación multiagente',
+  'LLM workflows': 'flujos con LLM',
+  'agent orchestration': 'orquestación de agentes',
   'prompt engineering (few-shot, chain-of-thought, eval-driven)': 'prompt engineering (few-shot, chain-of-thought, guiado por evals)',
   'LLM evaluation (LLM-as-judge, quality gates)': 'evaluación de LLM (LLM-as-judge, gates de calidad)',
-  'AI cost governance': 'gobernanza del coste de IA',
+  'AI cost governance': 'gobernanza del costo de IA',
 };
 
 // Skills that stay in English: products, technologies and usual technical terms. A skill in neither

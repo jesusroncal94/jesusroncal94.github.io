@@ -155,3 +155,8 @@ never wrapped. Fix: `countUp` (`src/lib/count-up.ts`) now fixes the element's `m
 server-rendered final width before the first frame, so no frame can be narrower than the last.
 Checked in the browser at 412 × 823 on the production build: without the fix the first frame
 moves "protegido" from 405 to 372 px; with it, it stays at 405.
+
+## Sync — 2026-12-30
+
+Case 02 no longer says the credentials were split; the Guard detail is "a guard in code". The reasons
+and the approval are in the incident of the same day in [canvas 002](002-case-study-deep-dive.md).

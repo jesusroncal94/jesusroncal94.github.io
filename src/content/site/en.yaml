@@ -6,12 +6,12 @@ hero:
   headlineLead: I ship LLM systems
   headlineAccent: that survive production.
   lede: >-
-    Senior Software Engineer, AI & Backend. Eight years building backend systems — the last
-    four shipping multi-agent, RAG and eval pipelines to real users. Measured, grounded,
-    cost-aware. Resident of Lima, Peru.
+    Senior Software Engineer, AI & Backend. Eight years building backend systems; the last
+    four shipping LLM features to real users, with the evaluation, reliability and cost control
+    they need. Resident of Lima, Peru.
   ledeShort: >-
-    Eight years in backend; the last four shipping multi-agent, RAG and eval pipelines to
-    real users.
+    Eight years in backend; the last four shipping LLM features to real users, with evaluation,
+    reliability and cost control.
   role: AI & Backend
   portraitAlt: Jesús Roncal smiling, in front of a brick archway on a sunny day
   portraitCaption: Lima, Peru · ES / EN / IT
@@ -22,15 +22,15 @@ hero:
       title: Tech Lead · MindFortress
 
 metrics:
-  - value: 45.6% → 100%
-    caption: conformance in production before the fix; 8/8 test fixtures after it
-    source: Intercorp · structure
+  - value: 180 s → 46 s
+    caption: three-session curricular unit, generated concurrently, in testing
+    source: Intercorp · unit engine
     compact:
-      value: 45.6→100%
-      caption: production before, 8/8 fixtures after
+      value: 180→46 s
+      caption: one unit, generated concurrently
     accent: true
   - value: 110+ PRs · 30 h
-    caption: queued PRs cleared across 4 repos with parallel Claude Code agents
+    caption: queued PRs cleared with parallel Claude Code agents
     source: Reeve · merge campaign
     compact:
       value: 110+ PRs · 30h
@@ -53,7 +53,7 @@ palette:
       case: 02-cost-leak
     - label: What does your eval process look like?
       case: 01-evals
-    - label: Walk me through Freya’s architecture
+    - label: How did you harden Freya's AI layer?
       case: 04-freya
 
 work:
@@ -104,12 +104,17 @@ experience:
       role: AI Engineer
       organisation: Intercorp · Innova LATAM
       place: Peru · remote
-      line: Production LLM system generating curriculum-aligned lesson plans for 3 countries.
+      line: LLM system behind a teacher platform in production in 4 countries, built with the team.
     - roleId: mindfortress-inc
       role: Technical Lead, AI Products
       organisation: MindFortress
       place: USA · remote
       line: Code review and release gating for Freya and Reeve; the team’s AI-assisted delivery system.
+    - roleId: zutun
+      role: Software Engineer
+      organisation: Zutun · NGR
+      place: Peru
+      line: Prototype WhatsApp sales assistant with GPT-4o and function calling.
     - roleId: wordbox
       role: Backend & AI Engineer
       organisation: Wordbox
@@ -148,13 +153,13 @@ principles:
   items:
     - numeral: i.
       title: Evals before vibes
-      body: A prompt change ships when a fixture set says it is better — not when it reads better.
+      body: A prompt change is compared on the same fixtures before it ships, not judged by how it reads.
     - numeral: ii.
       title: No threshold is a guess
-      body: Every limit in a system I own has a measurement next to it, and a note on what it costs.
+      body: I look for a measurement behind every limit, and note what it costs.
     - numeral: iii.
       title: Cost is a feature
-      body: Tokens, latency and dollars per request are on the dashboard from day one, and reported to whoever pays.
+      body: Tokens, latency and dollars per request belong on the dashboard, and are reported to whoever pays.
 
 contact:
   headlineLead: Let’s build something

@@ -1,7 +1,7 @@
 {
   "name": "Jesús Enrique Roncal Huatta",
   "headline": "Senior Software Engineer | AI & Backend",
-  "summary": "Senior software engineer with 8+ years across backend systems, APIs, and cloud infrastructure, the last 4+ building and operating production LLM-powered applications. Most recently Technical Lead on two AI products, and currently AI Engineer on a third, designing multi-agent systems, RAG pipelines, and evaluation frameworks for real users at scale. Daily hands-on with AI coding agents (Claude Code) and with Claude, Gemini, and GPT APIs. Ship and operate services on AWS and GCP in Python, Go, Java, and TypeScript, with earlier production experience in PHP (Laravel, CodeIgniter). Strong cross-functional collaborator across distributed US, EU, LATAM, and Asia-Pacific teams.",
+  "summary": "Senior software engineer with 8+ years across backend systems, APIs, and cloud infrastructure, the last 4+ building and operating production LLM-powered applications. Most recently Technical Lead on two AI products, and currently AI Engineer on a third, building LLM workflows and the evaluation, reliability, cost control and security around them for real users. Daily hands-on with AI coding agents (Claude Code) and with Claude, Gemini, and GPT APIs. Ship and operate services on AWS and GCP in Python, Go, Java, and TypeScript, with earlier production experience in PHP (Laravel, CodeIgniter). Strong cross-functional collaborator across distributed US, EU, LATAM, and Asia-Pacific teams.",
   "city": "Lima, Peru",
   "contact": {
     "email": "jesusroncal94@gmail.com",
@@ -12,17 +12,18 @@
     {
       "id": "intercorp-management",
       "title": "AI Engineer",
-      "organisation": "Intercorp Management (NGR, Innova LATAM)",
+      "organisation": "Intercorp Management (Innova LATAM)",
       "location": "Peru - Remote",
-      "start": "2024-09",
+      "start": "2025-01",
       "end": null,
       "bullets": [
-        "Design and operate the production LLM system behind Nauta, Innova Schools' teacher platform, on Gemini 2.5 Pro and 3.x (Vertex AI), generating curriculum-aligned lesson plans for Peru, Colombia and Mexico: ~25K requests, 23K+ sessions and 362 active teachers in four weeks, at ~$0.09 per plan.",
-        "Proposed the move from n8n to a Spring Boot / Spring AI service (Java 21) and became its second-largest contributor; it runs on AWS ECS (DEV/STG/PRD) with SemVer-versioned prompts, per-call cost monitoring and a 19-panel Grafana dashboard.",
-        "Shipped the unit-generation engine (v3): concurrent batch generation of whole units with per-session fault tolerance and deterministic guardrails (zero extra LLM calls), powering 14.9K pregenerated sessions.",
-        "Led the move of 15 AI tasks to Gemini 3.x with a paired-measurement harness on production cases (cost, latency, LLM-as-judge quality), at +2.9% total cost; built a conversational editing-agent POC on Google ADK (gate, planner, parallel executor).",
-        "Own AI cost governance: monthly Executive Committee reporting reconciled against the cloud invoice, a per-country cost model, an approved budget band and Slack budget alerts.",
-        "Earlier, for NGR (via La Victoria Lab's Salto program), built a WhatsApp sales assistant for Bembos on Azure OpenAI GPT-4o with function-calling intent detection."
+        "Design and operate, with the team, the LLM system behind Nauta, Innova Schools' teacher platform, in production in Peru, Colombia, Mexico and Ecuador (Gemini on Vertex AI): ~82K AI requests and 40K+ generated sessions in four months.",
+        "Suggested, in agreement with the tech lead, moving from n8n to a Spring Boot / Spring AI service (Java 21, AWS ECS), and became one of its two main contributors, with JUnit 5 and Testcontainers tests.",
+        "Shipped a batch engine that generates whole curricular units with per-session fault tolerance and deterministic guardrails; concurrency cut a three-session unit from about 180 s to 46 s in testing.",
+        "Led the move of 15 AI tasks to Gemini 3.x with a paired-measurement harness on production cases (cost, latency, LLM-as-judge quality), projected at +2.9% total cost.",
+        "Delivered an AI editing chat (merged, not yet enabled in production): a planner validated in code, parallel editors on Google ADK, streaming to Angular, and a server-side working copy with undo and conflict handling.",
+        "Own AI cost governance and Executive Committee reporting; fixed telemetry that missed about 16% of August's AI cost and rebuilt budget alerts after three of four projection warnings proved false.",
+        "Replaced the GCP service-account key with Workload Identity Federation from AWS, and built custom n8n nodes (TypeScript / Node.js) the team uses to generate documents."
       ]
     },
     {
@@ -33,13 +34,27 @@
       "start": "2025-10",
       "end": "2026-09",
       "bullets": [
-        "Technical Lead for two AI products (Freya, an AI writing partner in production; Reeve, an AI commerce-growth platform at MVP) in a team spread across US, European and Asia-Pacific time zones: owned code review and release gating, coordinated technical decisions with the team and supported teammates through reviews and onboarding guides.",
-        "Designed and ran the team's AI-assisted delivery system on Claude Code, packaged as mindfortress-claude and adopted by the team: role agents and commands for each SDLC stage, session tooling that cross-references Linear, GitHub and Slack, human approval gates for deploys, and the standards it encodes (spec-driven development, branching strategy).",
-        "Release gate for Reeve (1,900+ PRs merged, mostly teammates'); in the MVP merge campaign, cleared 110+ queued PRs across 4 repos in ~30h by orchestrating parallel Claude Code agents (isolated worktrees, stacked PR chains) behind serial merge gates, fixing security findings along the way.",
-        "Co-architected Freya's AI layer as Technical Lead, authoring its \"hourglass\" model (many input channels feed one facts-only knowledge base that drives prose generation, with inbound and outbound subagents), and hardened it for production: unified model routing, per-project isolation, real token/cost tracking and non-blocking AI calls. The platform spans 7 RAG-grounded agents, a knowledge-graph consistency engine and Yjs/CRDT editing on FastAPI (900+ endpoints).",
-        "Restored Freya's full backend test suite to CI (pytest and Alembic upgrades on a real Postgres) and drove the inherited failing baseline from 64 to 0, root-causing a stale SQLAlchemy comparator memoization.",
-        "Root-caused a ~$16/day unattributed AI-spend leak to a stale staging worker running against the production database; shipped a code guard and split prod/staging credentials.",
-        "Owned environment health and deploys (Reeve deploy runbook, Freya uptime-monitor hardening, AWS EC2 and Railway operations) and hardened Reeve's multi-channel agent gateway (auth gate, idempotency, loop detection)."
+        "Technical Lead for two AI products, Freya (AI writing partner, in production) and Reeve (AI commerce-growth platform, MVP), across US, European and Asia-Pacific time zones: owned code review and release gating, and supported teammates.",
+        "Designed the team's AI-assisted delivery workflow on Claude Code: role agents, commands and written standards from analysis to review, with human approval steps. Teammates used its review process and one of them extended it.",
+        "As a release gate for Reeve, merged 1,900+ PRs (mostly teammates'); cleared 110+ queued PRs in ~30h by orchestrating parallel Claude Code agents behind serial merge gates, fixing security findings before merge.",
+        "Helped shape Freya's AI layer through design discussions, code review and fixes; designed its unified model routing and hardened it for production: per-project isolation, real token/cost tracking on streaming and, with the team, blocking AI calls moved off the event loop.",
+        "Repaired 91 groups of duplicate manuscript data caused by concurrent AI jobs without deleting rows, and prevented new ones with database constraints and race-safe creation.",
+        "After a 15-hour outage, made account linking run once per user instead of on every request, and hardened the shared Auth0 client: bounded concurrency, caching, circuit breaker and shorter timeouts.",
+        "Closed cross-tenant access paths in a multi-tenant backend, several in review before merge, with regression tests; hardened its prompt-injection guardrails (97 of 101 attacks detected, no false positives in 53, internal test corpus).",
+        "Restored Freya's full backend test suite to CI and drove the remaining failing baseline from 64 to 0.",
+        "Root-caused a ~$16/day AI-spend leak to a stale staging worker on the production database.",
+        "Shipped the backend for Stripe extra-credit purchases, a chat tool that applies a rewrite only after the user confirms, and frontend fixes in Freya (React) and Reeve (Next.js)."
+      ]
+    },
+    {
+      "id": "zutun",
+      "title": "Software Engineer",
+      "organisation": "Zutun (for NGR, La Victoria Lab's Salto program)",
+      "location": "Peru",
+      "start": "2024-09",
+      "end": "2024-12",
+      "bullets": [
+        "Built a prototype WhatsApp sales assistant for Bembos on Azure OpenAI GPT-4o, with function-calling intent detection and recommendations grounded in the product catalog."
       ]
     },
     {
@@ -51,8 +66,7 @@
       "end": "2024-01",
       "bullets": [
         "Built and operated the backend for a video platform in Django / PostgreSQL on AWS, owning the storage, upload and update pipelines for very large media files with asynchronous, queue-based processing on AWS SQS.",
-        "Modeled video metadata for filtering and search and implemented search with Elasticsearch.",
-        "Integrated Stripe for payments and content management on the platform."
+        "Implemented video metadata search with Elasticsearch and integrated Stripe for payments."
       ]
     },
     {
@@ -64,8 +78,8 @@
       "end": "2024-11",
       "bullets": [
         "Integrated Google and OpenAI LLMs into the content pipeline for automated transcription, translation, and adaptive learning, serving 500,000+ users across 10+ markets and lifting user satisfaction 35%.",
-        "Designed asynchronous, event-driven processing with Redis and Google Cloud Pub/Sub to decouple services across the content platform.",
-        "Refactored core services from Python to Go, reducing API latency 40% and supporting a 50% increase in concurrent users."
+        "Designed event-driven processing with Redis and Google Cloud Pub/Sub to decouple content services.",
+        "Refactored core services from Python to Go, cutting API latency 40% and supporting 50% more concurrent users."
       ]
     },
     {
@@ -190,7 +204,8 @@
     {
       "group": "AI / LLM Engineering",
       "items": [
-        "Multi-agent orchestration",
+        "LLM workflows",
+        "agent orchestration",
         "RAG",
         "prompt engineering (few-shot, chain-of-thought, eval-driven)",
         "LLM evaluation (LLM-as-judge, quality gates)",

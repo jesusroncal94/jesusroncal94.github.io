@@ -5,7 +5,7 @@ organisation: MindFortress
 product: Reeve
 role: Tech Lead
 title: Más de 110 PR en cola, despachados en 30 horas
-summary: Agentes de Claude Code en paralelo, cada uno en su worktree aislado, apilaron la cola en cadenas de PR en 4 repos; merge gates seriales decidieron qué se fusionaba.
+summary: Agentes de Claude Code en paralelo, cada uno en su worktree aislado, apilaron la cola en cadenas de PR; merge gates seriales decidieron qué se fusionaba.
 before: 110+ en cola
 after: '0'
 stack: [Claude Code, GitHub Actions, pytest]
@@ -15,8 +15,8 @@ mechanism:
   stages:
     - glyph: queue
       label: Cola
-      detail: 110+ PR en 4 repos
-      sentence: Más de 110 pull requests esperaban en 4 repositorios, y cada merge movía la base bajo los demás.
+      detail: 110+ PR
+      sentence: Más de 110 pull requests esperaban, y cada merge movía la base bajo los demás.
     - glyph: lanes
       label: Agentes
       detail: un worktree cada uno
@@ -33,7 +33,7 @@ mechanism:
 
 <h2 id="problem">Problema</h2>
 
-Reeve es una plataforma de crecimiento para comercio con IA, y su MVP esperaba en una cola de más de 110 pull requests repartidos en 4 repositorios. Yo hacía de gate de releases de Reeve, así que vaciar esa cola era mi trabajo, sin dejar que la velocidad rebajara el listón de lo que llega a producción.
+Reeve es una plataforma de crecimiento para comercio con IA, y su MVP esperaba en una cola de más de 110 pull requests. Yo era uno de los responsables de aprobar integraciones en Reeve, así que vaciar esa cola era mi trabajo, sin dejar que la velocidad rebajara el listón de lo que llega a producción.
 
 Una cola de ese tamaño se estorba a sí misma. Cada merge mueve la base bajo los pull requests que vienen detrás.
 
@@ -45,10 +45,10 @@ Dividí el trabajo en dos: preparación en paralelo, admisión en serie.
 
 La preparación fue en paralelo. Cada agente de Claude Code trabajó en su propio git worktree aislado, así que nunca se pisaron entre sí. Agruparon los cambios dependientes en cadenas de PR apiladas que podían entrar en orden.
 
-La admisión siguió siendo serial. Cada pull request pasó un merge gate antes de fusionarse: los tests se ejecutaban sobre cada resultado de merge, en una réplica del CI en Docker dividida en shards. Por el camino corregí también hallazgos de seguridad.
+La admisión siguió siendo serial. Cada pull request pasó un merge gate antes de fusionarse: los tests se ejecutaban sobre cada resultado de merge, en una réplica del CI en Docker dividida en shards. Los hallazgos de seguridad se corrigieron antes de integrar.
 
 <h2 id="result">Resultado</h2>
 
 La cola entera, más de 110 pull requests, quedó vacía en unas 30 horas. Los agentes aportaron el rendimiento; el gate serial, la seguridad.
 
-Es el mismo papel que cumplía a diario como gate de releases de Reeve: más de 1.900 pull requests fusionados, la mayoría de compañeros del equipo.
+Es el mismo papel que tuve en el día a día: más de 1.900 PR fusionados, la mayoría de compañeros.

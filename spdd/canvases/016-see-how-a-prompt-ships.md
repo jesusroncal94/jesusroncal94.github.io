@@ -186,3 +186,9 @@ Checks, on the production build:
   other stages.
 - Lighthouse runs in CI on the pull request. The sweep of all 12 widths was not repeated for
   this text-only change.
+
+## Sync — 2026-12-30
+
+Case 01 no longer uses 45.6% → 100%. The Release stage uses the `gate` glyph with "8/8 fixtures", and
+`compare` is unused. The reasons and the approval are in the incident of the same day in
+[canvas 002](002-case-study-deep-dive.md).

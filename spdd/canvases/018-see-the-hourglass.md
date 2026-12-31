@@ -139,3 +139,9 @@ WebKit, both languages, 390 and 1440 px, stepped and static.
 - Tests pass, and Lighthouse passes in CI with case 04's LCP and CLS unchanged.
 
 **Story 018 is closed,** and with it the four case visuals deferred to Phase 3.
+
+## Sync — 2026-12-30
+
+Case 04 no longer shows the hourglass: the model is a teammate's, not Jesus's. The glyphs and their
+tests stay in the code, unused. The reasons and the approval are in the incident of the same day in
+[canvas 002](002-case-study-deep-dive.md).
